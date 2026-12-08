@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each edge of a finite simple graph is given one direction.",
+      "id": "finite-oriented-graph",
+      "lean_fragment": "∃ (D : Digraph (Fin 12)) (f : Fin 12 → ℤ),\n    Std.Asymm D.Adj",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A DDM labeling is a bijection $g:V\\to\\{1,\\ldots,12\\}$. The weight at each vertex is the sum of its incoming neighbors' labels minus the sum of its outgoing neighbors' labels. All weights equal a common integer $k$.",
+      "id": "ddm-labeling",
+      "lean_fragment": "Set.BijOn f Set.univ (Set.Icc (1 : ℤ) 12) ∧ ∃ k : ℤ, ∀ v, weight D f v = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the minimum number of arcs in a connected difference distance magic oriented graph (DDMOG) on exactly $12$ vertices.",
+      "id": "arc-count",
+      "lean_fragment": "Fintype.card {e : Fin 12 × Fin 12 // D.Adj e.1 e.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a connected example with $19$ arcs exists and that every connected example has at least $19$ arcs.",
+      "id": "connected-minimum",
+      "lean_fragment": "IsLeast (DDMOGOrder12.arcCounts SimpleGraph.Connected) 19",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compare this connected minimum with $MS(12)=18$, the minimum over DDMOGs of order $12$ with no isolated vertices from Theorem 1.14 and Table 2. The connected minimum exceeds $MS(12)$ by one.",
+      "id": "comparison-with-ms",
+      "lean_fragment": "IsLeast (DDMOGOrder12.arcCounts (fun G => ∀ v, ∃ w, G.Adj v w)) 18",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa25128e92fed3ad7a255eecc0cb5d30b437f378",
+  "reading": {
+    "en": {
+      "contribution": "At order 12 the target states attainment and lower bounds for both classes. The connected minimum is 19 and the minimum without isolated vertices is 18, so connectedness costs one additional arc.",
+      "credit": "Aceska, Lort and Ripperger posed the general connected-minimum question in arXiv:2606.16001v1 §4. Aceska, Lort, Ripperger and Wilcher posed the two-part Question 1.15 in arXiv:2611.10196v1 §1.2 and established the baseline in Theorem 1.14 and Table 2. The connected order-12 result is due to TrureTuring contributors at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Question 1.15 asks for the minimum arc count in the connected class and the orders at which it differs from the minimum in the class without isolated vertices. The authors reported that their search found no connected order-12 graph attaining the established baseline of 18.",
+      "statement": "Determine the minimum number of arcs in a connected difference distance magic oriented graph (DDMOG) on exactly $12$ vertices. Prove that a connected example with $19$ arcs exists and that every connected example has at least $19$ arcs. Compare this connected minimum with $MS(12)=18$, the minimum over DDMOGs of order $12$ with no isolated vertices from Theorem 1.14 and Table 2. The connected minimum exceeds $MS(12)$ by one.",
+      "title": "Minimum arc count of a connected difference distance magic oriented graph on 12 vertices"
+    },
+    "zh": {
+      "contribution": "目标给出 12 阶两类图的达到性及下界。连通类的最少弧数是 19，无孤立点类的最少弧数是 18，连通性使最小值增加一条弧。",
+      "credit": "Aceska、Lort 与 Ripperger 在 arXiv:2606.16001v1 第 4 节提出一般的连通最少弧数问题。Aceska、Lort、Ripperger 与 Wilcher 在 arXiv:2611.10196v1 第 1.2 节提出问题 1.15 的两个子问，并在定理 1.14 和表 2 给出无孤立点的基准。12 阶连通最小值由 TrureTuring 贡献者证明，固定提交为 319003fd4fb142c40fd66dcc33ac1295944461b1。",
+      "motivation": "问题 1.15 询问连通类的最少弧数，以及在哪些阶数它不同于无孤立点类的最少弧数。作者报告在 12 阶的搜索中未找到达到 18 条弧这一基准的连通图。",
+      "statement": "求恰有 $12$ 个顶点的连通差分距离幻定向图（DDMOG）的最少弧数。证明存在恰有 $19$ 条弧的连通例子，并证明每个连通例子至少有 $19$ 条弧。将这个最小值与定理 1.14 和表 2 给出的 $MS(12)=18$ 比较。这里 $MS(12)$ 是所有无孤立点的 $12$ 阶 DDMOG 的最少弧数。连通类的最少弧数比 $MS(12)$ 大一。",
+      "title": "12 阶连通差分距离幻定向图的最少弧数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091007-2430-DDMOGConnectedMinimumArcsOrder12",
+  "review_scope": {
+    "boundary_cases": "Connectedness implies no isolated vertices at this order. The baseline allows more than one component. An edgeless orientation is excluded by both underlying graph conditions.",
+    "correspondence": {
+      "conclusion": "The connected class has least feasible count 19, the class without isolated vertices has least feasible count 18, and the difference is one.",
+      "correspondence": "Each IsLeast conjunct gives an attained count and a universal lower bound. The two numerals determine the gap.",
+      "definitions": "Definitions 1.1–1.2 give the orientation, consecutive bijective labeling and common integer incoming-minus-outgoing weight. Definition 1.13 uses DDMOGs without isolated vertices.",
+      "hypotheses": "Exactly twelve vertices, asymmetric adjacency, a DDM labeling, and the indicated condition on the underlying simple graph.",
+      "reviewer": "site-review-ZlAH0gP5cizzpSRuuNgpYdRhL9itrAYO9GmqsQpNECU",
+      "scope": "Both clauses of Question 1.15 at n=12. The all-orders question and the order 11, 24 and 25 instances have different quantifiers or carriers.",
+      "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 5, both clauses of Question 1.15 at n=12 and the preceding paragraph."
+    },
+    "dependencies": "The source is arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.13, Question 1.15, Theorem 1.14 and Table 2, Lemma 3.1, Figure 8 and Theorem 3.5. The proof imports fixed TrureTuring declarations and uses Mathlib for the target.",
+    "domains": "Asymmetric digraph adjacency on Fin 12, consecutive integer labels 1 through 12, and natural arc counts.",
+    "nonvacuity": "The independently compiled solution proves membership at 19 and 18 and lower bounds for both classes.",
+    "preparer": "site-publication-aa25128e92fed3ad7a255eecc0cb5d30b437f378",
+    "reviewer": "site-review-ZlAH0gP5cizzpSRuuNgpYdRhL9itrAYO9GmqsQpNECU",
+    "source_sha256": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6",
+    "target_digest": "d6c39df22c226aace3710b7efd62bcf1250014236db455b87b2d574517831987"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, both clauses of Question 1.15 at n = 12 (p. 5), with Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.15 and proved MS(12) = 18 for the class with no isolated vertices in Theorem 1.14 and Table 2. Their paragraph before Question 1.15 reports that their search did not find a connected example attaining 18 at order 12. TrureTuring contributors proved the connected minimum 19 in DDMOGSparsest12.connectedArcCounts12_isLeast at 319003fd4fb142c40fd66dcc33ac1295944461b1. The baseline witness follows the disjoint K₃,₃ construction of Section 3.2 and Theorem 3.5. Its lower bound uses Lemma 3.1 and the degree restriction credited to Altman et al. in Lemma 1.3.",
+    "revision": "aa25128e92fed3ad7a255eecc0cb5d30b437f378",
+    "sha256": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6"
+  },
+  "source_digest": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6",
+  "sources": {
+    "README.md": {
+      "sha256": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\nopen scoped BigOperators\n\nopen Classical in\n/-- The incoming label sum minus the outgoing label sum. -/\nnoncomputable def DDMOGOrder12.weight (D : Digraph (Fin 12)) (f : Fin 12 → ℤ)\n    (v : Fin 12) : ℤ :=\n  (∑ u, if u ∈ {u | D.Adj u v} then f u else 0) -\n    (∑ u, if u ∈ {u | D.Adj v u} then f u else 0)\n\nopen Classical in\n/-- Count each directed arc once. -/\nnoncomputable def DDMOGOrder12.arcCount (D : Digraph (Fin 12)) : ℕ :=\n  Fintype.card {e : Fin 12 × Fin 12 // D.Adj e.1 e.2}\n\n/-- The labels are consecutive and bijective, with a common integer weight. -/\ndef DDMOGOrder12.IsDDMLabeling (D : Digraph (Fin 12)) (f : Fin 12 → ℤ) : Prop :=\n  Set.BijOn f Set.univ (Set.Icc (1 : ℤ) 12) ∧ ∃ k : ℤ, ∀ v, weight D f v = k\n\n/-- Asymmetry excludes loops and opposite arcs. The condition is on the underlying graph. -/\ndef DDMOGOrder12.arcCounts (condition : SimpleGraph (Fin 12) → Prop) : Set ℕ :=\n  {m | ∃ (D : Digraph (Fin 12)) (f : Fin 12 → ℤ),\n    Std.Asymm D.Adj ∧ condition D.toSimpleGraphInclusive ∧\n      IsDDMLabeling D f ∧ arcCount D = m}\n\n/-- Question 1.15 at order 12 and the comparison with Theorem 1.14 and Table 2. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast (DDMOGOrder12.arcCounts SimpleGraph.Connected) 19 ∧\n    IsLeast (DDMOGOrder12.arcCounts (fun G => ∀ v, ∃ w, G.Adj v w)) 18\n",
+    "state": "preparing",
+    "target_digest": "d6c39df22c226aace3710b7efd62bcf1250014236db455b87b2d574517831987"
+  },
+  "target_id": "proposition"
+}

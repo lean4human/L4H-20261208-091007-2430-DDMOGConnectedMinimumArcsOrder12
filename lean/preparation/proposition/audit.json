@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The vertex type is inhabited and has more than one vertex. Arbitrary missing arcs are allowed.",
+      "clause": "finite-oriented-graph",
+      "conclusion": "Every simple orientation on twelve vertices can supply the digraph argument.",
+      "definitions": "Digraph adjacency and Std.Asymm give one directed arc per underlying edge. Asymmetry excludes loops and pairs of opposite arcs. The underlying edges come from Digraph.toSimpleGraphInclusive.",
+      "dependencies": "The Mathlib digraph orientation and underlying graph definitions suffice.",
+      "hypotheses": "Every feasible count has a graph and a labeling on exactly 12 vertices.",
+      "nonvacuity": "Both minimum-attainment proofs give orientations in this class.",
+      "quantifiers": "Every finite oriented graph of order 12 is represented after transport along a bijection of its vertices with Fin 12.",
+      "scope_and_credit": "Definitions 1.1–1.2, used in both order-12 clauses of Question 1.15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weighted sum of all vertex weights is zero by arc cancellation. The positive sum of labels forces the common integer weight to be zero.",
+      "clause": "ddm-labeling",
+      "conclusion": "Equivalent to the DDM-labeling predicate of Definition 1.2 using Definition 1.1.",
+      "definitions": "The interval Icc 1 12 enumerates the labels. The weight definition uses incoming adjacency in the first sum and outgoing adjacency in the second sum.",
+      "dependencies": "The target uses only finite sums, integer interval and bijection. The proof derives weight zero and checks the correspondence with the upstream labeling.",
+      "hypotheses": "The labeling uses each consecutive positive integer exactly once.",
+      "nonvacuity": "Both witness labelings are checked in Lean.",
+      "quantifiers": "There is one labeling and one integer constant shared by all twelve vertices.",
+      "scope_and_credit": "Definitions 1.1 and 1.2, with the constant-zero observation in the following paragraph. Definition 1.2 credits Altman et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient ordered-pair type fixes the count even for digraphs with missing edges.",
+      "clause": "arc-count",
+      "conclusion": "Each arc contributes one to the cardinality.",
+      "definitions": "The subtype enumerates adjacent ordered pairs as arcs.",
+      "dependencies": "The definition agrees with the edgeCount used in the fixed TrureTuring declarations.",
+      "hypotheses": "Adjacency is asymmetric as required by the feasible-count set.",
+      "nonvacuity": "The connected witness has 19 arcs and the witness without isolates has 18.",
+      "quantifiers": "The count is a natural number for each admissible digraph.",
+      "scope_and_credit": "Question 1.15 and Definition 1.13 minimize the cardinality of the arcs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connectedness on twelve vertices gives positive degree at every vertex.",
+      "clause": "connected-minimum",
+      "conclusion": "The connected minimum equals 19.",
+      "definitions": "Connected means connected in the underlying simple graph. IsLeast combines membership in the arc-count set with the universal lower bound.",
+      "dependencies": "TrureTuring DDMOGSparsest12.connectedArcCounts12_isLeast at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Asymmetric orientation, DDM labeling, underlying connectedness, and exactly twelve vertices.",
+      "nonvacuity": "The verified 19-arc witness provides attainment. At 18 arcs the degree bound forces a cubic graph and the verified row enumeration excludes connectedness.",
+      "quantifiers": "There exists a qualifying graph with 19 arcs, and every qualifying graph on twelve vertices has at least 19.",
+      "scope_and_credit": "Question 1.15 first clause at n=12. Aceska, Lort and Ripperger asked the general connected-minimum question in arXiv:2606.16001v1 §4. TrureTuring contributors settled the order-12 instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected graphs with positive degree at every vertex belong to the baseline class.",
+      "clause": "comparison-with-ms",
+      "conclusion": "The baseline minimum is 18. Together with the first conjunct this establishes a difference of one at order 12.",
+      "definitions": "Each vertex has some neighbor in the underlying simple graph. This expresses the nontriviality condition in the paper.",
+      "dependencies": "Definition 1.13, Theorem 1.14 and Table 2, Lemmas 1.3 and 3.1, Figure 8 and Theorem 3.5. The solution uses DDMOGSparsest24.three_mul_card_le_two_mul_edgeCount at the same fixed revision.",
+      "hypotheses": "Asymmetric orientation, DDM labeling, no isolated vertices, and exactly twelve vertices.",
+      "nonvacuity": "Two oriented copies of K₃,₃ on disjoint difference triples attain 18. The degree-sum theorem gives the lower bound for every graph in the class.",
+      "quantifiers": "There exists a qualifying graph with 18 arcs, and every qualifying graph on twelve vertices has at least 18.",
+      "scope_and_credit": "Question 1.15 second clause at n=12. The four paper authors established the no-isolate baseline. The degree restriction is credited to Altman et al. in Lemma 1.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "89b361c705f5fdac0588b100ccce0f8ac4d04976e6906ddbb5f16fe33a730d9c",
+  "repository": "lean4human/L4H-20261208-091007-2430-DDMOGConnectedMinimumArcsOrder12",
+  "reviewer_operation": "site-review-ZlAH0gP5cizzpSRuuNgpYdRhL9itrAYO9GmqsQpNECU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 1.15 explicitly asks for the connected minimum and the orders at which it differs from MS(n). The frozen English manuscript and both publication translations specialize both clauses to order 12. The source paragraph preceding the question reports a search at 12. Theorem 1.14 and Table 2 establish the no-isolate baseline of 18, with the degree-sum lower bound in Lemma 3.1 and the difference-triple construction in §3.2. The exact target uses the two least feasible counts with the graph conditions from the source. The compiled solution gives a witness and a universal lower bound for each class. The earlier three-author paper arXiv:2606.16001v1 §4 gives provenance for the first clause. The four-author paper gives the combined formulation.",
+  "source_digest": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6",
+  "target_id": "proposition"
+}
