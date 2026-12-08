@@ -24,6 +24,30 @@
           "value": "两个最小值分别为 $19$ 和 $18$，说明在 $12$ 阶时加入连通性要求会多需要一条弧。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness implies no isolated vertices at this order. The baseline allows more than one component. An edgeless orientation is excluded by both underlying graph conditions.",
+        "correspondence": {
+          "conclusion": "The connected class has least feasible count 19, the class without isolated vertices has least feasible count 18, and the difference is one.",
+          "correspondence": "Each IsLeast conjunct gives an attained count and a universal lower bound. The two numerals determine the gap.",
+          "definitions": "Definitions 1.1–1.2 give the orientation, consecutive bijective labeling and common integer incoming-minus-outgoing weight. Definition 1.13 uses DDMOGs without isolated vertices.",
+          "hypotheses": "Exactly twelve vertices, asymmetric adjacency, a DDM labeling, and the indicated condition on the underlying simple graph.",
+          "reviewer": "site-review-ZlAH0gP5cizzpSRuuNgpYdRhL9itrAYO9GmqsQpNECU",
+          "scope": "Both clauses of Question 1.15 at n=12. The all-orders question and the order 11, 24 and 25 instances have different quantifiers or carriers.",
+          "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 5, both clauses of Question 1.15 at n=12 and the preceding paragraph."
+        },
+        "dependencies": "The source is arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.13, Question 1.15, Theorem 1.14 and Table 2, Lemma 3.1, Figure 8 and Theorem 3.5. The proof imports fixed TrureTuring declarations and uses Mathlib for the target.",
+        "domains": "Asymmetric digraph adjacency on Fin 12, consecutive integer labels 1 through 12, and natural arc counts.",
+        "evidence": {
+          "audit_sha256": "e1ba33868f1720210b2637ec752e18aaa9e1d6305f0424888262d6d8c58f200e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "89b361c705f5fdac0588b100ccce0f8ac4d04976e6906ddbb5f16fe33a730d9c"
+        },
+        "nonvacuity": "The independently compiled solution proves membership at 19 and 18 and lower bounds for both classes.",
+        "preparer": "site-publication-aa25128e92fed3ad7a255eecc0cb5d30b437f378",
+        "reviewer": "site-review-ZlAH0gP5cizzpSRuuNgpYdRhL9itrAYO9GmqsQpNECU",
+        "source_sha256": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6",
+        "target_digest": "d6c39df22c226aace3710b7efd62bcf1250014236db455b87b2d574517831987"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "aa25128e92fed3ad7a255eecc0cb5d30b437f378",
         "sha256": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6c39df22c226aace3710b7efd62bcf1250014236db455b87b2d574517831987"
     }
   }
