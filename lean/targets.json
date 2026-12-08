@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091007-2430-DDMOGConnectedMinimumArcsOrder12",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum number of arcs in a connected difference distance magic oriented graph (DDMOG) on exactly $12$ vertices. Prove that a connected example with $19$ arcs exists and that every connected example has at least $19$ arcs. Compare this connected minimum with $MS(12)=18$, the minimum over DDMOGs of order $12$ with no isolated vertices from Theorem 1.14 and Table 2. The connected minimum exceeds $MS(12)$ by one.",
+          "title": "Minimum arc count of a connected difference distance magic oriented graph on 12 vertices",
+          "value": "The exact minima $19$ and $18$ quantify the one extra arc required by connectivity at order $12$."
+        },
+        "zh": {
+          "statement": "求恰有 $12$ 个顶点的连通差分距离幻定向图（DDMOG）的最少弧数。证明存在恰有 $19$ 条弧的连通例子，并证明每个连通例子至少有 $19$ 条弧。将这个最小值与定理 1.14 和表 2 给出的 $MS(12)=18$ 比较。这里 $MS(12)$ 是所有无孤立点的 $12$ 阶 DDMOG 的最少弧数。连通类的最少弧数比 $MS(12)$ 大一。",
+          "title": "12 阶连通差分距离幻定向图的最少弧数",
+          "value": "两个最小值分别为 $19$ 和 $18$，说明在 $12$ 阶时加入连通性要求会多需要一条弧。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2, both clauses of Question 1.15 at n = 12 (p. 5), with Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.15 and proved MS(12) = 18 for the class with no isolated vertices in Theorem 1.14 and Table 2. Their paragraph before Question 1.15 reports that their search did not find a connected example attaining 18 at order 12. TrureTuring contributors proved the connected minimum 19 in DDMOGSparsest12.connectedArcCounts12_isLeast at 319003fd4fb142c40fd66dcc33ac1295944461b1. The baseline witness follows the disjoint K₃,₃ construction of Section 3.2 and Theorem 3.5. Its lower bound uses Lemma 3.1 and the degree restriction credited to Altman et al. in Lemma 1.3.",
+        "revision": "aa25128e92fed3ad7a255eecc0cb5d30b437f378",
+        "sha256": "d64c875f0592d83eea707fa5ba59feca024805ce41bc6e033c8fe6a3625419b6"
+      },
+      "state": "preparing",
+      "target_digest": "d6c39df22c226aace3710b7efd62bcf1250014236db455b87b2d574517831987"
+    }
+  }
 }
